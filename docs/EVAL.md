@@ -1,6 +1,6 @@
 # Evaluation: rules alone vs rules + Gemini Nano (pre-registration)
 
-**Status: pre-registered, not yet run.** This file was committed before any real mailbox was scanned in eval mode. The thresholds, metrics and table below are fixed. Results are added under "Results" only, with every row, including bad ones. The commit hash of this file goes in the README.
+**Status: pre-registered, not run (29 Nov 2026).** See Results. This file was committed before any real mailbox was scanned in eval mode. The thresholds, metrics and table below are fixed. Results are added under "Results" only, with every row, including bad ones. The commit hash of this file goes in the README.
 
 Design from `analyst.md` section 4 (the four-agent review, 21 Nov 2026).
 
@@ -79,6 +79,8 @@ Only integers, booleans and fixed words. The Copy button builds this object from
 ```
 
 ## Results (empty until the runs)
+
+**Not run by the 30 Nov deadline: 0 of 3 mailboxes.** No team school mailbox could be scanned. One university Outlook account couldn't be exported to .mbox (Thunderbird couldn't sign in), and the other school Gmail had been deleted. Arm H needs Chrome with Gemini Nano, which the other team member's Mac doesn't have. A personal mailbox wasn't used in place of a school one, because the unit here is accounts tied to the school address. The table below stays empty, and no figures were estimated.
 
 ### Evaluation: rules alone vs rules + Gemini Nano (pre-registered at commit `<this file's commit>`)
 

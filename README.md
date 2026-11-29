@@ -15,7 +15,7 @@ Built for #BuildHybridAI 2026 with Firebase AI Logic: Gemini Nano on the device 
 > - Lanes 1, 2 and 3 work end to end, and both sites are live, in both modes.
 > - **New on 28 Nov, live since 29 Nov:** the answer key on the sample, breach flags, and the leak test on the privacy receipt. The Chrome extension isn't on the site: it's loaded into Chrome from this repo (see [Chrome extension](#chrome-extension)).
 > - **The hosted cloud lookup is live** on Gemini's paid tier, with App Check (reCAPTCHA Enterprise) enforced. A click-through on the live sites got answers back on 24 Nov. Hosting and AI Logic are on separate Firebase projects; only the cloud site talks to AI Logic.
-> - Every result marked *pending* below is filled in from the pre-registered evaluation, including bad results.
+> - **The pre-registered evaluation was not run.** By 29 Nov no team school mailbox could be scanned (one couldn't be exported, one was deleted), so it has no results. Nothing in it was estimated or filled in.
 > - **Chrome extension (28 Nov):** reads the mailbox straight from an open Gmail tab, so no export is needed. Tested on a real Gmail account and against a stand-in Gmail in Chromium.
 
 ## Judges: three minutes, no install
@@ -193,7 +193,7 @@ That's the whole claim. It doesn't cover your browser's own background traffic, 
 | Nano labelling during the privacy test | **21 of 21 on-device, median 841 ms** | `tools/capture-test.mjs` | 21 Nov 2026 |
 | Network requests from the scan page in a full run | **0** | Chrome net log, by network isolation key | 21 Nov 2026 |
 | Two-site handoff on the live sites | **3 sent, 2 ticked, 2 answers back, 0 requests from the scan page** | `#handoff-check` | 21 Nov 2026 |
-| Rules alone vs rules + Nano on real mailboxes | *pending* | [`docs/EVAL.md`](docs/EVAL.md), pre-registered at commit `03b3f2a` before any run | – |
+| Rules alone vs rules + Nano on real mailboxes | **Not run**: no school mailbox could be scanned in time (0 of 3) | [`docs/EVAL.md`](docs/EVAL.md), pre-registered at commit `03b3f2a` before any run | – |
 | Lane 3 cascade from a production build, real App Check (no debug token), no Nano in the browser | **3 of 3 held-out sites answered in the cloud, all valid, 0.75–2.2 s each** | `cascade-check.html` (check build, not deployed), on `localhost` | 24 Nov 2026 |
 | Lane 3 on the live sites, App Check enforced | **Answers sent back to the scan page** | Click-through on the hosted sites | 24 Nov 2026 |
 | Hosted run of all three lanes on a Nano machine, with per-field sources | **Rules: 55 emails in 34 ms. Nano: 21 of 21 labelled, all on-device, median 980 ms. Cloud lookup: 8 shown, 7 approved, 7 answers back; fields filled: kind of service 2 on-device + 1 cloud, usually holds 2 on-device, where to change the login email 3 on-device; 4 made-up services left blank by both models. 0 requests from the scan page. Flaws: Nano said it knew 1 made-up service (Tallyquiz); the old label prompt put Brightpenny under "can reset" (12 of 13 in the right line)** | School sample on the live sites, Chrome 158 on Windows, consent clicked by hand | 29 Nov 2026 |
@@ -213,9 +213,9 @@ That's the whole claim. It doesn't cover your browser's own background traffic, 
 - **Nano counts as helping** only if it adds at least 10% more true accounts than the rules alone, with precision dropping no more than 5 points.
 - **The "holds" tag counts as reliable** only at 80% or better, on at least 30 accounts.
 
-Owners label their own mail on their own machines in eval mode (`?eval=1`), and only counts are shared. Every row will be published here, bad ones included.
+Owners label their own mail on their own machines in eval mode (`?eval=1`), and only counts are shared.
 
-*Results: pending.*
+**Results: not run.** The target was 3 school mailboxes and we got 0. One team member's university Outlook couldn't be exported (Thunderbird couldn't sign in), and their other school Gmail had been deleted. Akshita's Mac can't run Nano, so arm H couldn't run there either. We report the eval as missed rather than swap in a personal mailbox, which would measure something else. The protocol, eval mode and thresholds are still in place for a later run. The only Nano accuracy figures are the fictional-email ones above.
 
 Known issues, recorded before the run:
 
