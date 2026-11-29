@@ -202,6 +202,9 @@ That's the whole claim. It doesn't cover your browser's own background traffic, 
 | Chrome extension against a stand-in Gmail (55 sample emails, 3 pages) | **55 of 55 read, the same 13 accounts as the .mbox route, 0 requests from the extension page** | `tools/extension-e2e.mjs` in Chromium | 28 Nov 2026 |
 | Chrome extension on a real Gmail account | **Read the account emails from the open tab** | By hand, Chrome on Windows | 28 Nov 2026 |
 | Gemini Nano letter rewrites, both samples × 3 styles × 3 | **18 of 18 kept every [blank], made none up, guessed no gender; about 3 s each, 0 outside requests** | `tools/e2e-rewrite.mjs` on the Nano machine | 28 Nov 2026 |
+| Nano label accuracy, old prompt vs new, against keys written before the run | **120 test emails, all three fields right: 35% → 57%. 24 held-out emails: 46% → 63% ("holds" 71% → 88%). Newsletters called accounts: 4 → 0** | `tools/nano-items.ts`, keys in `fixtures/nano-sample-60.example.key.json` and `fixtures/nano-heldout-24.example.json`; Chrome 158 on Windows | 29 Nov 2026 |
+| Samples after Nano labels, new prompt | **School: 20/20, 13/13, 7/7 (2 runs). After a loss: 15/15, 13 of 14 in the right line, 3/3 (3 runs; Murmur is still misplaced). The old prompt got 11–13 of 14** | Answer key on the page, local build | 29 Nov 2026 |
+| "More formal" on the live site, Chrome on Windows | **13 of 15 rewritten, every [blank] kept; 2 refused because Nano added a [blank], so the letter was left as it was** | By hand and in-page script | 29 Nov 2026 |
 
 ### Evaluation (pre-registered)
 

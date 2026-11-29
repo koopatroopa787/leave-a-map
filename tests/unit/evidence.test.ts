@@ -36,6 +36,8 @@ group('tier caps', () => {
     const seenRules = { ...a, work: { tier: 'seen', source: 'rules', signal: 'WORK STRONG' } as Cond };
     expect(applyLabel(seenRules, { isAccount: true, type: 'work', holds: 'documents', quote: 'x' }, { msgId: '6' }).work.tier).toBe('seen');
     for (const c of [withQuote.work, noQuote.money]) expect(isHonest(c)).toBe(true);
+    // A clinic's test results are documents, not work.
+    expect(applyLabel(a, { isAccount: true, type: 'health', holds: 'documents', quote: 'x' }, { msgId: '7' }).work).toBe(a.work);
   });
 
   it('caps lane 3 answers by basis and never creates existence', () => {

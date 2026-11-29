@@ -50,7 +50,9 @@ export function applyLabel(a: Account, label: Label, msg: { msgId: string; date?
     ...(msg.date ? { date: msg.date } : {}) };
   const out = { ...a };
   if (label.isAccount) out.exists = raise(a.exists, cap, { ...base, signal: 'Nano: account' });
-  if (label.type === 'work' || label.holds === 'documents') out.work = raise(a.work, cap, { ...base, signal: `Nano: ${label.holds === 'documents' ? 'holds documents' : 'work'}` });
+  // Medical or government records are documents, but they aren't "your work".
+  const records = label.type === 'health' || label.type === 'government';
+  if (label.type === 'work' || (label.holds === 'documents' && !records)) out.work = raise(a.work, cap, { ...base, signal: `Nano: ${label.holds === 'documents' ? 'holds documents' : 'work'}` });
   if (label.holds === 'login-for-others' || label.type === 'identity') out.reset = raise(a.reset, cap, { ...base, signal: 'Nano: can reset other accounts' });
   if (label.holds === 'payment' || label.type === 'money') out.money = raise(a.money, cap, { ...base, signal: 'Nano: money' });
   return out;
