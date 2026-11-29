@@ -13,7 +13,7 @@ Built for #BuildHybridAI 2026 with Firebase AI Logic: Gemini Nano on the device 
 
 > **Status (28 Nov 2026):**
 > - Lanes 1, 2 and 3 work end to end, and both sites are live, in both modes.
-> - **New on 28 Nov:** the answer key, breach flags, the leak test on the privacy receipt and the Chrome extension. They reach the live site on the next deploy. Until then, `npm ci && npm run build && npx vite preview --config apps/scan/vite.config.ts` shows them.
+> - **New on 28 Nov, live since 29 Nov:** the answer key on the sample, breach flags, and the leak test on the privacy receipt. The Chrome extension isn't on the site: it's loaded into Chrome from this repo (see [Chrome extension](#chrome-extension)).
 > - **The hosted cloud lookup is live** on Gemini's paid tier, with App Check (reCAPTCHA Enterprise) enforced. A click-through on the live sites got answers back on 24 Nov. Hosting and AI Logic are on separate Firebase projects; only the cloud site talks to AI Logic.
 > - Every result marked *pending* below is filled in from the pre-registered evaluation, including bad results.
 > - **Chrome extension (28 Nov):** reads the mailbox straight from an open Gmail tab, so no export is needed. Tested on a real Gmail account and against a stand-in Gmail in Chromium.
